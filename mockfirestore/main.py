@@ -52,8 +52,6 @@ class DocumentReference:
     def collection(self, name) -> 'CollectionReference':
         document = get_by_path(self._data, self._path)
         new_path = self._path + [name]
-        if name not in document:
-            set_by_path(self._data, new_path, {})
         return CollectionReference(self._data, new_path)
 
 
