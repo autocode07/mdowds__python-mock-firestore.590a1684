@@ -38,6 +38,7 @@ class DocumentReference:
         return DocumentSnapshot(get_by_path(self._data, self._path))
 
     def delete(self):
+        """TODO: Implement this function"""
         delete_by_path(self._data, self._path)
 
     def set(self, data: Dict, merge=False):
