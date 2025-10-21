@@ -81,16 +81,7 @@ class Query:
         return Query(OrderedDict(limited))
 
     def _compare_func(self, op: str) -> Callable[[T, T], bool]:
-        if op == '==':
-            return lambda x, y: x == y
-        elif op == '<':
-            return lambda x, y: x < y
-        elif op == '<=':
-            return lambda x, y: x <= y
-        elif op == '>':
-            return lambda x, y: x > y
-        elif op == '>=':
-            return lambda x, y: x >= y
+        pass
 
 
 class CollectionReference:
