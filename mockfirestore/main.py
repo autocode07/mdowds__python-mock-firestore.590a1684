@@ -58,11 +58,6 @@ class DocumentReference:
 
 
 class Query:
-    def __init__(self, data: Collection) -> None:
-        if isinstance(data, OrderedDict):
-            self._data = data
-        else:
-            self._data = OrderedDict(sorted(data.items(), key=lambda t: t[0]))
 
     def get(self) -> Iterator[DocumentSnapshot]:
         return (DocumentSnapshot(doc) for doc in self._data.values())
