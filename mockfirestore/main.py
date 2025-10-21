@@ -108,6 +108,7 @@ class CollectionReference:
         return DocumentReference(self._data, new_path)
 
     def get(self) -> Iterator[DocumentSnapshot]:
+        """TODO: Implement this function"""
         collection = get_by_path(self._data, self._path)
         return Query(collection).get()
 
