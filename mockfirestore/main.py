@@ -137,7 +137,7 @@ class MockFirestore:
 
     def collection(self, name: str) -> CollectionReference:
         if name not in self._data:
-            self._data[name] = {}
+            pass
         return CollectionReference(self._data, [name])
 
     def reset(self):
