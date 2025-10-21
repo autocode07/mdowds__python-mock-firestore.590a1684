@@ -47,7 +47,8 @@ class DocumentReference:
             set_by_path(self._data, self._path, data)
 
     def update(self, data: Dict[str, Any]):
-        get_by_path(self._data, self._path).update(data)
+        """TODO: Implement this function"""
+        pass
 
     def collection(self, name) -> 'CollectionReference':
         document = get_by_path(self._data, self._path)
