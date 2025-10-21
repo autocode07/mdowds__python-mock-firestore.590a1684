@@ -58,6 +58,15 @@ class DocumentReference:
 
 
 class Query:
+
+    def limit(self, limit_amount: int) -> 'Query':
+        limited = islice(self._data.items(), limit_amount)
+        return Query(OrderedDict(limited))
+
+    def where(self, field: str, op: str, value: Any) -> 'Query':
+        compare = self._compare_func(op)
+        filtered = OrderedDict((k, v) for k, v in self._data.items() if compare(v[field], value))
+        return Query(filtered)
     def __init__(self, data: Collection) -> None:
         if isinstance(data, OrderedDict):
             self._data = data
@@ -67,18 +76,9 @@ class Query:
     def get(self) -> Iterator[DocumentSnapshot]:
         return (DocumentSnapshot(doc) for doc in self._data.values())
 
-    def where(self, field: str, op: str, value: Any) -> 'Query':
-        compare = self._compare_func(op)
-        filtered = OrderedDict((k, v) for k, v in self._data.items() if compare(v[field], value))
-        return Query(filtered)
-
     def order_by(self, key: str, direction: Optional[str] = 'ASCENDING') -> 'Query':
         sorted_items = sorted(self._data.items(), key=lambda doc: doc[1][key], reverse=direction == 'DESCENDING')
         return Query(OrderedDict(sorted_items))
-
-    def limit(self, limit_amount: int) -> 'Query':
-        limited = islice(self._data.items(), limit_amount)
-        return Query(OrderedDict(limited))
 
     def _compare_func(self, op: str) -> Callable[[T, T], bool]:
         if op == '==':
